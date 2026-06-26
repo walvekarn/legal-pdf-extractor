@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Environment / secrets
+.env
+.env.*
+!.env.sample
+
+# Extractor outputs and any source documents (keep client/sample data OUT of git)
+output/
+doc_samples/
+doc_samples_text/
+dataset/
+*.pdf
+*.jpeg
+*.jpg
+*.png
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
