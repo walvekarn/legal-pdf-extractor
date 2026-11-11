@@ -1,6 +1,19 @@
+Status: Prototype
+
 # Legal PDF Extractor
 
-A modular Python pipeline that extracts structured fields from legal and court PDF documents (and raw text), with confidence scoring and cross-validation.
+A prototype Python pipeline that extracts structured fields from legal and court PDF documents (and raw text), with per-field confidence scoring and cross-validation.
+
+## Project Management View
+
+- **Business problem:** Reading court filings by hand to capture case details is slow and error-prone, and a black-box model is hard to audit.
+- **User:** An operations or legal-ops analyst who reviews extracted records.
+- **Scope:** In: text, PDF and image (OCR) input; seven fields; confidence scores; cross-field checks; batch output to Excel. Out: a user interface, document storage, case-system integration.
+- **Key requirements and decisions:** Rules and patterns rather than a trained model, so each field can be traced. Low-confidence fields go to a human review list. PDF libraries load only when needed.
+- **Acceptance criteria:** Expected outputs for sample documents in `tests/fixtures/`, with minimum match thresholds in `tests/integration/test_dataset_samples.py`.
+- **What is and is not tested:** pytest unit tests for each extractor and validation module, plus integration tests on sample texts. Not tested: real scanned PDFs, OCR quality, unseen layouts.
+- **Known limitations:** Samples are template-based, so results do not show real-world accuracy. Patterns are tuned to US court formats.
+- **What production would need:** Validation on a labelled set of real filings, a review interface, and monitoring of extraction quality over time.
 
 ## What it extracts
 Court name, county, state, case number, filing date, monetary amount, and party names from legal filings, returning structured, validated output.
@@ -35,4 +48,4 @@ pytest                    # run the test suite
 - Test fixtures use generic, public-format legal-document templates.
 
 ## Status
-Working extraction pipeline with a passing test suite. Built as a portfolio demonstration of document-AI and validation engineering.
+Prototype extraction pipeline with a pytest suite. Built as a portfolio demonstration of document extraction and validation design.
